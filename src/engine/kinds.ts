@@ -49,6 +49,8 @@ const BY_EXTENSION: Readonly<Record<string, PathClassification>> = {
   toml: hash("general"),
   html: HTML,
   htm: HTML,
+  svelte: HTML,
+  vue: HTML,
   css: DATA_OR_STYLE_NOT_PROSE,
   scss: DATA_OR_STYLE_NOT_PROSE,
   less: DATA_OR_STYLE_NOT_PROSE,
