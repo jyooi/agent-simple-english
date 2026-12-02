@@ -589,6 +589,25 @@ describe("classifyPath: HTML classification", () => {
     })
   })
 
+  test.each(["svelte", "vue"])("maps a .%s component to the html kind", (extension) => {
+    expect(classifyPath(`Page.${extension}`)).toEqual({
+      kind: "html",
+      sourceDialect: "general",
+    })
+  })
+
+  test("does not lint the script block of a Svelte component as prose", () => {
+    const text = [
+      '<script lang="ts">',
+      "\timport { onMount } from 'svelte';",
+      "\tconst tone = status === 'ok' ? 'text-ok' : 'text-bad';",
+      "</script>",
+      "<p>{tone}</p>",
+    ].join("\n")
+
+    expect(lint(classifyPath("Page.svelte").kind, text).violations).toHaveLength(0)
+  })
+
   test("matches an HTML extension without regard to letter case", () => {
     expect(classifyPath("PAGE.HTML").kind).toBe("html")
   })
